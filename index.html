@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Брейкпоинты + гамбургер</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* навигация */
+        .navbar {
+            background: #1e2b3c;
+            border-radius: 40px;
+            padding: 15px 25px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .menu-list {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .menu-list a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .burger {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+        #burger-toggle {
+            display: none;
+        }
+
+        /* контент — грид карточки */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 25px;
+            border: 1px solid #cfddee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            font-size: 18px;
+        }
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        /* сайдбар+контент */
+        .layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 25px;
+            background: white;
+            border-radius: 32px;
+            padding: 25px;
+            border: 1px solid #c0d0e3;
+        }
+        .sidebar {
+            background: #dee9f2;
+            border-radius: 24px;
+            padding: 20px;
+            font-size: 18px;
+        }
+        .content {
+            background: #f2f6fc;
+            border-radius: 24px;
+            padding: 20px;
+            font-size: 18px;
+        }
+
+        /* ===== медиа-запросы ===== */
+        /* 1. брейкпоинт 1024px — планшеты горизонтально */
+        @media (max-width: 1024px) {
+            .blog-grid {
+                gap: 18px;
+            }
+            .card {
+                padding: 20px;
+                font-size: 17px;
+            }
+            .card h3 {
+                font-size: 20px;
+            }
+            .layout {
+                grid-template-columns: 200px 1fr;
+            }
+        }
+
+        /* 2. брейкпоинт 768px — планшеты вертикально */
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card {
+                font-size: 16px;
+            }
+            .layout {
+                grid-template-columns: 180px 1fr;
+                gap: 18px;
+            }
+            .sidebar, .content {
+                font-size: 16px;
+                padding: 15px;
+            }
+        }
+
+        /* 3. брейкпоинт 600px — мобилки */
+        @media (max-width: 600px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .card, .sidebar, .content {
+                font-size: 15px;
+            }
+            .card h3 {
+                font-size: 18px;
+            }
+
+            .menu-list {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 20px;
+                right: 20px;
+                background: #1e2b3c;
+                flex-direction: column;
+                align-items: center;
+                padding: 25px;
+                border-radius: 30px;
+                gap: 20px;
+                z-index: 100;
+                border: 1px solid #3f5568;
+            }
+            .burger {
+                display: block;
+            }
+            #burger-toggle:checked ~ .menu-list {
+                display: flex;
+            }
+            .navbar {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">🍔 Блог</div>
+            <input type="checkbox" id="burger-toggle">
+            <label for="burger-toggle" class="burger">☰</label>
+            <ul class="menu-list">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Статьи</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <div class="blog-grid">
+            <div class="card"><h3>Grid-пост</h3><p>Три колонки на десктопе</p></div>
+            <div class="card"><h3>Флексы</h3><p>Адаптив через флексы</p></div>
+            <div class="card"><h3>Гамбургер</h3><p>Работает на чистом CSS</p></div>
+        </div>
+
+        <div class="layout">
+            <div class="sidebar">
+                <h3>Сайдбар</h3>
+                <p>Рубрики, теги</p>
+            </div>
+            <div class="content">
+                <h2>Контент</h2>
+                <p>Основная информация здесь</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+`
